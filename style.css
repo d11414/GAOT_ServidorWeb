@@ -1,0 +1,281 @@
+/* General */
+body {
+  font-family: Arial, sans-serif;
+  margin: 2px;
+}
+
+h1 {
+  margin: 30px;
+}
+
+p {
+  text-align: justify;
+  margin: 42px;
+}
+
+/* Header con imagen de fondo */
+header {
+  background-image: url('https://images.pexels.com/photos/17489152/pexels-photo-17489152.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+/* Texto centrado en el header */
+header .overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+}
+
+header h1 {
+  font-size: 5em;
+  margin: 40px;
+}
+
+header p {
+  font-size: 1.3em;
+  margin: 0;
+}
+
+/* Menú */
+.menu-container {
+  margin: 0;
+  background: #000;
+  color: white;
+}
+
+/* Encabezado del menú (fijo arriba) */
+.menu-header {
+  position: fixed;        /* 🔹 Lo mantiene visible siempre */
+  top: 0;
+  left: 0;
+  width: 1500px;           /* 🔹 Mismo ancho que el sidebar */
+  z-index: 1100;          /* 🔹 Encima del resto */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #000;
+  padding: 12px;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+}
+
+.menu-header span {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #000;
+  height: 100vh;
+  padding-top: 50px;        /* 🔹 deja espacio para el header fijo */
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.sidebar.active {
+  transform: translateX(0);
+}
+
+.sidebar a {
+  display: block;
+  padding: 12px;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid #222;
+}
+
+.sidebar a:hover {
+  background: #111;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotate {
+  transform: rotate(180deg);
+}
+
+
+/* Contenido */
+.contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.texto {
+  flex: 1;
+  min-width: 250px;
+}
+
+.texto h1 {
+  margin: 0 20px 0;
+  font-size: 28px;
+}
+
+.texto h2 {
+  margin: 0 18px 0;
+  font-size: 28px;
+}
+
+.texto p {
+  line-height: 1.6;
+  margin: 20px;
+}
+
+.imagen {
+  flex: 1;
+  min-width: 250px;
+}
+
+.imagen img {
+  width: 100%;
+  height: auto;
+  border-radius: 0px;
+}
+
+/* Sección de pasos con ancho completo */
+.pasos {
+  width: 100vw; /* ocupa todo el ancho de la pantalla */
+  margin-left: calc(-1 * (100vw - 100%)/2); /* elimina márgenes automáticos del body */
+  background-color: #b4b9ed;
+  padding: 60px 0;
+  color: #000000;
+  font-family: inherit; /* usa la fuente global del body */
+}
+
+.contenedor-pasos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+  flex-wrap: wrap;
+  width: 90%;
+  padding: 0 5vw;
+}
+
+.paso {
+  flex: 1;
+  min-width: 300px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.linea {
+  width: 1px;
+  background-color: rgba(0, 0, 0, 0.2);
+  height: 220px;
+  align-self: center;
+}
+
+.paso h2 {
+  font-size: 1.8em;
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-family: inherit; /* asegura misma tipografía */
+}
+
+.paso p {
+  line-height: 1.6;
+  font-size: 1em;
+  color: #000000;
+  margin: 0 auto;
+  max-width: 90%;
+  font-family: inherit;
+}
+
+/* Responsivo */
+@media (max-width: 800px) {
+  .contenedor-pasos {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0 20px;
+  }
+  .linea {
+    display: none;
+  }
+}
+
+
+ul {
+  margin: 20px 40px;
+  padding-left: 20px; 
+  text-align: justify;  /* Justifica el texto */
+  list-style-position: outside; /* Mantiene la viñeta fuera del texto */
+}
+
+li {
+  text-align: justify;  /* Asegura justificación dentro de los elementos */
+  margin-bottom: 10px;  /* Espacio entre viñetas */
+}
+
+
+
+/* === Sección Calidad del Agua === */
+#calidad-agua .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Columna izquierda (texto) */
+#calidad-agua .columna.texto {
+  flex: 1 1 45%;
+  text-align: justify;
+}
+
+/* Columna derecha (visor PDF) */
+#calidad-agua .columna.visor {
+  flex: 1 1 45%;
+}
+
+#calidad-agua .columna.visor iframe {
+  width: 100%;
+  height: 600px;
+  
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Adaptación móvil */
+@media (max-width: 900px) {
+  #calidad-agua .contenedor {
+    flex-direction: column;
+  }
+  #calidad-agua .columna.visor iframe {
+    height: 400px;
+  }
+}
+
+/* Adaptación móvil */
+@media (max-width: 900px) {
+  .contenedor-calidad {
+    flex-direction: column;
+  }
+
+  .visor-calidad iframe {
+    height: 400px;
+  }
+}
